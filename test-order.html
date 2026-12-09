@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Order Creation</title>
+</head>
+<body>
+    <h1>Test Order Creation</h1>
+    <button onclick="testOrderCreation()">Create Test Order</button>
+    <div id="result"></div>
+
+    <script>
+        async function testOrderCreation() {
+            const testOrder = {
+                customer: {
+                    firstName: "Test",
+                    lastName: "Customer",
+                    email: "test@example.com",
+                    phone: "1234567890",
+                    address: "123 Test St",
+                    city: "Test City",
+                    postalCode: "12345"
+                },
+                items: [
+                    {
+                        productCode: "PROD001",
+                        productName: "Test Product",
+                        quantity: 2,
+                        price: 100
+                    }
+                ],
+                total: 200,
+                shippingCost: 60,
+                paymentMethod: "card"
+            };
+
+            try {
+                const response = await fetch('https://smart-shop-bd.bishalmondal.online/backend/api/orders', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(testOrder)
+                });
+
+                const result = await response.json();
+                document.getElementById('result').innerHTML = 
+                    '<pre>' + JSON.stringify(result, null, 2) + '</pre>';
+            } catch (error) {
+                document.getElementById('result').innerHTML = 
+                    '<p style="color: red;">Error: ' + error.message + '</p>';
+            }
+        }
+    </script>
+</body>
+</html> 

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Orders API</title>
+</head>
+<body>
+    <h1>Test Orders API</h1>
+    <button onclick="testGetOrders()">Get Orders</button>
+    <button onclick="testCreateOrder()">Create Order</button>
+    <div id="result"></div>
+
+    <script>
+        async function testGetOrders() {
+            try {
+                const response = await fetch('https://smart-shop-bd.bishalmondal.online/backend/api/orders', {
+                    method: 'GET'
+                });
+                const result = await response.json();
+                document.getElementById('result').innerHTML = 
+                    '<h3>GET Orders Response:</h3><pre>' + JSON.stringify(result, null, 2) + '</pre>';
+            } catch (error) {
+                document.getElementById('result').innerHTML = 
+                    '<p style="color: red;">GET Error: ' + error.message + '</p>';
+            }
+        }
+
+        async function testCreateOrder() {
+            const testOrder = {
+                order_number: "ORD-" + Date.now().toString().slice(-6),
+                customer: {
+                    first_name: "Test",
+                    last_name: "Customer",
+                    email: "test@example.com",
+                    phone: "1234567890",
+                    address: "123 Test St",
+                    city: "Test City",
+                    postal_code: "12345"
+                },
+                items: [
+                    {
+                        product_code: "PROD001",
+                        product_name: "Test Product",
+                        quantity: 2,
+                        price: 100
+                    }
+                ],
+                total: 200,
+                shipping_cost: 60,
+                payment_method: "cod"
+            };
+
+            try {
+                console.log('Sending order data:', testOrder);
+                
+                const response = await fetch('https://smart-shop-bd.bishalmondal.online/backend/api/orders', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(testOrder)
+                });
+
+                console.log('Response status:', response.status);
+                console.log('Response headers:', response.headers);
+
+                const result = await response.json();
+                console.log('Response body:', result);
+                
+                document.getElementById('result').innerHTML = 
+                    '<h3>POST Create Order Response:</h3><pre>' + JSON.stringify(result, null, 2) + '</pre>';
+            } catch (error) {
+                console.error('Error:', error);
+                document.getElementById('result').innerHTML = 
+                    '<p style="color: red;">POST Error: ' + error.message + '</p>';
+            }
+        }
+    </script>
+</body>
+</html> 
